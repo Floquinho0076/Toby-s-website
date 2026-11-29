@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Toby's website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Dynamic CSS custom properties controlled by pure JavaScript */
+    :root {
+      --primary-color: #FF6D00;
+      --primary-dark: #E65100;
+      --primary-soft: rgba(255, 109, 0, 0.14);
+      --touch-blue: #2196F3;
+      --ui-font: 'TobyCustomFont', sans-serif;
+    }
+
+    /* Custom TTF font */
+    @font-face {
+      font-family: 'TobyCustomFont';
+      src: url('https://files.catbox.moe/j39dpr.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--ui-font);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #FFFFFF;
+      color: #212121;
+      overflow-x: hidden;
+    }
+
+    code, pre, textarea.mono-code {
+      font-family: monospace;
+    }
+
+    /* Flat Android 7 primary color utilities */
+    .bg-primary-flat {
+      background-color: var(--primary-color);
+    }
+
+    .bg-primary-soft {
+      background-color: var(--primary-soft);
+    }
+
+    .text-primary-flat {
+      color: var(--primary-color);
+    }
+
+    /* Full uncropped brand logo */
+    .logo-uncropped {
+      height: 46px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Fixed 24px x 24px navigation drawer icons */
+    .drawer-icon-fixed {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Fixed 26px x 26px project icons beside project links */
+    .project-icon-fixed {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      min-height: 26px;
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Classic Android 7 bottom-border input */
+    .nougat-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #BDBDBD;
+      border-radius: 0;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #212121;
+      outline: none;
+    }
+
+    .nougat-input:focus {
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 7px;
+    }
+
+    /* Flat Android 7 buttons */
+    .nougat-btn-primary {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 2px;
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nougat-btn-primary:active {
+      background-color: var(--primary-dark);
+    }
+
+    .nougat-btn-flat {
+      background-color: #FFFFFF;
+      color: var(--primary-color);
+      border: 1px solid #E0E0E0;
+      border-radius: 2px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .nougat-btn-flat:active {
+      background-color: var(--primary-soft);
+    }
+
+    /* Classic Android 7 switch */
+    .nougat-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 36px;
+      height: 14px;
+      background-color: #BDBDBD;
+      border-radius: 7px;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .nougat-switch::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: #FAFAFA;
+      border: 1px solid #BDBDBD;
+      border-radius: 50%;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nougat-switch:checked {
+      background-color: var(--primary-soft);
+    }
+
+    .nougat-switch:checked::after {
+      transform: translateX(16px);
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    /* Custom Accordion Android 7 radio indicator */
+    .nougat-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #757575;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nougat-radio.is-selected {
+      border-color: var(--primary-color);
+    }
+
+    .nougat-radio.is-selected::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+    }
+
+    /* Touch Test grid & squares (#2196F3 when touched) */
+    #touch-grid-surface {
+      display: grid;
+      flex: 1;
+      width: 100%;
+      background-color: #E0E0E0;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .touch-cell {
+      background-color: #FFFFFF;
+      border: 1px solid #E0E0E0;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .touch-cell.is-blue {
+      background-color: #2196F3;
+      border-color: #2196F3;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#212121]">
+
+  <!-- Top bar: #FF6D00, left hamburger button + full uncropped logo only -->
+  <header class="sticky top-0 z-30 bg-primary-flat text-white border-b border-black/10">
+    <div class="max-w-3xl mx-auto h-16 px-2 sm:px-4 flex items-center gap-3">
+      <button
+        id="btn-drawer-open"
+        type="button"
+        aria-label="Menu"
+        class="w-11 h-11 flex items-center justify-center rounded-full text-white active:bg-white/20 cursor-pointer shrink-0"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+
+      <div id="header-logo-home" class="flex items-center cursor-pointer">
+        <img
+          src="https://i.postimg.cc/mDf1YmqL/41-Sem-Titulo-20261128114218.png"
+          alt="Toby's website"
+          class="logo-uncropped"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Drawer backdrop -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-40 bg-black/50"></div>
+
+  <!-- Slide-out Navigation Drawer -->
+  <aside
+    id="nav-drawer"
+    aria-hidden="true"
+    class="fixed top-0 left-0 bottom-0 z-50 w-[280px] max-w-[82vw] bg-white border-r border-[#E0E0E0] transform -translate-x-full transition-transform duration-200 flex flex-col"
+  >
+    <div class="bg-primary-flat px-4 py-6 flex items-center justify-start">
+      <img
+        src="https://i.postimg.cc/mDf1YmqL/41-Sem-Titulo-20261128114218.png"
+        alt="Toby's website"
+        class="logo-uncropped"
+      />
+    </div>
+
+    <!-- Navigation items rendered dynamically via JavaScript -->
+    <nav id="drawer-nav-list" class="py-2 flex-1"></nav>
+  </aside>
+
+  <!-- Main content area -->
+  <main class="flex-1 flex flex-col max-w-3xl w-full mx-auto bg-white sm:border-x sm:border-[#E0E0E0]">
+
+    <!-- 1. ABOUT SCREEN (Default initial view) -->
+    <section id="screen-about" class="flex-1 flex flex-col justify-between divide-y divide-[#E0E0E0]">
+      <div class="divide-y divide-[#E0E0E0]">
+        <div class="px-4 py-4">
+          <h1 id="about-screen-title" class="text-base font-medium text-[#212121] m-0">About</h1>
+        </div>
+
+        <!-- Overview section -->
+        <div id="about-overview-block" class="px-4 py-4 space-y-2">
+          <div id="about-brand-name" class="text-xl font-bold text-primary-flat">Toby's website</div>
+          <h2 id="about-heading-overview" class="text-xs font-bold uppercase tracking-wider text-primary-flat m-0">Overview</h2>
+          <p id="about-summary-text" class="text-sm leading-relaxed text-[#212121] m-0"></p>
+        </div>
+
+        <!-- Tools section with project descriptions -->
+        <div id="about-tools-block" class="px-4 py-4 space-y-3">
+          <h2 id="about-heading-tools" class="text-xs font-bold uppercase tracking-wider text-primary-flat m-0">Tools</h2>
+          <div id="about-tools-descriptions" class="divide-y divide-[#EEEEEE]"></div>
+        </div>
+
+        <!-- Settings summary section -->
+        <div id="about-settings-block" class="px-4 py-4 space-y-2">
+          <h2 id="about-heading-settings" class="text-xs font-bold uppercase tracking-wider text-primary-flat m-0">Settings</h2>
+          <p id="about-settings-summary" class="text-sm leading-relaxed text-[#212121] m-0"></p>
+        </div>
+
+        <!-- Custom sections added from Interface Customizer -->
+        <div id="custom-sections-container" class="px-4 py-3 space-y-3 hidden"></div>
+      </div>
+
+      <footer class="px-4 py-4 border-t border-[#E0E0E0]">
+        <p id="about-copyright-line" class="text-xs text-[#757575] m-0"></p>
+      </footer>
+    </section>
+
+    <!-- 2. MY PROJECTS SCREEN -->
+    <section id="screen-projects" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-4 py-4">
+        <h2 id="projects-screen-title" class="text-base font-medium text-[#212121] m-0">My Projects</h2>
+      </div>
+
+      <div id="projects-links-list" class="divide-y divide-[#E0E0E0]"></div>
+      <div id="custom-buttons-container" class="px-4 py-4 hidden space-y-2"></div>
+    </section>
+
+    <!-- 3. TOOL: HTTP OPTIMIZER -->
+    <section id="screen-optimizer" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-optimizer" class="text-base font-medium text-primary-flat m-0">HTTP Optimizer</h2>
+      </div>
+
+      <div class="px-4 py-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <input
+            id="input-optimizer-url"
+            type="text"
+            placeholder="http://example.com"
+            class="nougat-input flex-1"
+          />
+          <button id="btn-optimizer-run" type="button" class="nougat-btn-primary shrink-0">Optimize</button>
+        </div>
+
+        <div id="optimizer-output" class="hidden pt-1">
+          <a
+            id="optimizer-output-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-mono text-primary-flat underline break-all"
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOOL: LINK OPENER -->
+    <section id="screen-opener" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-opener" class="text-base font-medium text-primary-flat m-0">Link Opener</h2>
+      </div>
+
+      <div class="px-4 py-5">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <input
+            id="input-opener-url"
+            type="text"
+            placeholder="https://example.com"
+            class="nougat-input flex-1"
+          />
+          <button id="btn-opener-run" type="button" class="nougat-btn-primary shrink-0">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TOOL: OPENGL INTEGRATION -->
+    <section id="screen-opengl" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-opengl" class="text-base font-medium text-primary-flat m-0">OpenGL Integration</h2>
+      </div>
+
+      <div class="px-4 py-4 space-y-3">
+        <textarea
+          id="opengl-code-input"
+          rows="8"
+          spellcheck="false"
+          class="mono-code w-full p-3 text-xs bg-[#FAFAFA] border border-[#BDBDBD] focus:border-[#212121] outline-none text-[#212121]"
+        >precision mediump float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+  vec2 st = gl_FragCoord.xy / u_resolution.xy;
+  float r = 0.5 + 0.5 * cos(u_time + st.x * 6.2831);
+  float g = 0.5 + 0.5 * sin(u_time * 1.4 + st.y * 6.2831);
+  float b = 0.5 + 0.5 * cos(u_time * 0.8 + (st.x + st.y) * 4.0);
+  gl_FragColor = vec4(r, g, b, 1.0);
+}</textarea>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-opengl-render" type="button" class="nougat-btn-primary">Render</button>
+          <span id="opengl-status-text" class="text-xs text-[#757575]"></span>
+        </div>
+      </div>
+
+      <div class="px-4 py-4">
+        <div class="w-full aspect-video bg-[#111111] border border-[#E0E0E0] overflow-hidden">
+          <canvas id="opengl-canvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TOOL: TIMER -->
+    <section id="screen-timer" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-timer" class="text-base font-medium text-primary-flat m-0">Timer</h2>
+      </div>
+
+      <div class="px-4 py-8 flex items-center justify-center">
+        <div id="timer-display" class="text-5xl font-bold tracking-wider text-[#212121] tabular-nums">
+          00:01:00
+        </div>
+      </div>
+
+      <div class="px-4 py-5 space-y-4">
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <span class="block text-xs text-[#757575]">HH</span>
+            <input id="timer-hours" type="number" min="0" max="99" value="0" class="nougat-input text-base" />
+          </div>
+          <div>
+            <span class="block text-xs text-[#757575]">MM</span>
+            <input id="timer-minutes" type="number" min="0" max="59" value="1" class="nougat-input text-base" />
+          </div>
+          <div>
+            <span class="block text-xs text-[#757575]">SS</span>
+            <input id="timer-seconds" type="number" min="0" max="59" value="0" class="nougat-input text-base" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="btn-timer-start" type="button" class="nougat-btn-primary">Start</button>
+          <button id="btn-timer-pause" type="button" class="nougat-btn-flat">Pause</button>
+          <button id="btn-timer-reset" type="button" class="nougat-btn-flat">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TOOL: INTERFACE CUSTOMIZER -->
+    <section id="screen-customizer" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-customizer" class="text-base font-medium text-primary-flat m-0">Interface Customizer</h2>
+      </div>
+
+      <!-- Primary accent color -->
+      <div class="px-4 py-4 flex items-center justify-between gap-4">
+        <span id="custom-label-color" class="text-sm text-[#212121]">Primary Color</span>
+        <input
+          id="custom-color-picker"
+          type="color"
+          value="#FF6D00"
+          class="w-10 h-9 border border-[#BDBDBD] bg-transparent cursor-pointer"
+        />
+      </div>
+
+      <!-- Custom font upload (.ttf/.otf/.woff/.woff2) -->
+      <div class="px-4 py-4 flex flex-wrap items-center gap-3">
+        <label class="nougat-btn-primary inline-flex items-center cursor-pointer">
+          <span id="custom-label-font">Font File</span>
+          <input
+            id="custom-font-upload"
+            type="file"
+            accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+            class="hidden"
+          />
+        </label>
+        <button id="btn-custom-font-reset" type="button" class="nougat-btn-flat">Reset Font</button>
+        <span id="custom-font-filename" class="text-xs text-[#757575]">j39dpr.ttf</span>
+      </div>
+
+      <!-- Live text overrides -->
+      <div class="px-4 py-4 space-y-3">
+        <input id="custom-override-about" type="text" placeholder="About text" class="nougat-input" />
+        <input id="custom-override-copyright" type="text" placeholder="Copyright" class="nougat-input" />
+        <button id="btn-custom-apply-text" type="button" class="nougat-btn-primary">Apply</button>
+      </div>
+
+      <!-- Add custom feature/button/section -->
+      <div class="px-4 py-4 space-y-3">
+        <input id="custom-new-title" type="text" placeholder="Title" class="nougat-input" />
+        <input id="custom-new-value" type="text" placeholder="URL / Text" class="nougat-input" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-custom-add-button" type="button" class="nougat-btn-primary">Button</button>
+          <button id="btn-custom-add-section" type="button" class="nougat-btn-flat">Section</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TOOL: RUN PYTHON -->
+    <section id="screen-python" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-2 py-2 flex items-center gap-2 bg-[#FAFAFA]">
+        <button
+          type="button"
+          data-back-projects="true"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-primary-flat active:bg-black/10 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2 id="title-tool-python" class="text-base font-medium text-primary-flat m-0">Run Python</h2>
+      </div>
+
+      <div class="px-4 py-4 space-y-3">
+        <textarea
+          id="python-editor"
+          rows="8"
+          spellcheck="false"
+          class="mono-code w-full p-3 text-xs bg-[#FAFAFA] border border-[#BDBDBD] focus:border-[#212121] outline-none text-[#212121]"
+        >nums = [2, 4, 6]
+total = sum(nums)
+info = {"total": total, "half": total // 2}
+for k, v in info.items():
+    print(k, v)</textarea>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-python-run" type="button" class="nougat-btn-primary">Run</button>
+          <button id="btn-python-clear" type="button" class="nougat-btn-flat">Clear</button>
+          <span id="python-runtime-tag" class="text-xs text-[#757575]">JS</span>
+        </div>
+      </div>
+
+      <div class="px-4 py-4">
+        <pre
+          id="python-output"
+          class="mono-code w-full min-h-[110px] p-3 text-xs bg-[#FAFAFA] border border-[#E0E0E0] text-[#212121] whitespace-pre-wrap break-words m-0"
+        >&gt;&gt;&gt;</pre>
+      </div>
+    </section>
+
+    <!-- 9. SETTINGS SCREEN (Custom UI Accordions + Android 7 Switches) -->
+    <section id="screen-settings" class="hidden divide-y divide-[#E0E0E0]">
+      <div class="px-4 py-4">
+        <h2 id="settings-screen-title" class="text-base font-medium text-[#212121] m-0">Settings</h2>
+      </div>
+
+      <!-- Accordion 1: Language -->
+      <div>
+        <button
+          id="acc-btn-lang"
+          type="button"
+          aria-expanded="false"
+          class="w-full px-4 py-4 flex items-center justify-between text-left bg-white active:bg-[#F5F5F5] cursor-pointer"
+        >
+          <div>
+            <div id="acc-title-lang" class="text-sm text-[#212121]">Language</div>
+            <div id="acc-val-lang" class="text-xs text-primary-flat mt-0.5">English</div>
+          </div>
+          <svg id="acc-arrow-lang" class="w-5 h-5 text-[#757575] transition-transform duration-150" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </button>
+
+        <div id="acc-panel-lang" class="hidden border-t border-[#EEEEEE] bg-[#FAFAFA] divide-y divide-[#EEEEEE]">
+          <div data-select-lang="en" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-lang-en" class="nougat-radio is-selected"></span>
+            <span>English</span>
+          </div>
+          <div data-select-lang="pt" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-lang-pt" class="nougat-radio"></span>
+            <span>Português</span>
+          </div>
+          <div data-select-lang="ko" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-lang-ko" class="nougat-radio"></span>
+            <span>한국어</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 2: Link opening behavior -->
+      <div>
+        <button
+          id="acc-btn-link"
+          type="button"
+          aria-expanded="false"
+          class="w-full px-4 py-4 flex items-center justify-between text-left bg-white active:bg-[#F5F5F5] cursor-pointer"
+        >
+          <div>
+            <div id="acc-title-link" class="text-sm text-[#212121]">Link Opening</div>
+            <div id="acc-val-link" class="text-xs text-primary-flat mt-0.5">New tab</div>
+          </div>
+          <svg id="acc-arrow-link" class="w-5 h-5 text-[#757575] transition-transform duration-150" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </button>
+
+        <div id="acc-panel-link" class="hidden border-t border-[#EEEEEE] bg-[#FAFAFA] divide-y divide-[#EEEEEE]">
+          <div data-select-link="_blank" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-link-_blank" class="nougat-radio is-selected"></span>
+            <span id="opt-label-blank">New tab</span>
+          </div>
+          <div data-select-link="_self" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-link-_self" class="nougat-radio"></span>
+            <span id="opt-label-self">Same tab</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion 3: Touch test grid size (4x4, 5x5, 6x6, 8x8) -->
+      <div>
+        <button
+          id="acc-btn-grid"
+          type="button"
+          aria-expanded="false"
+          class="w-full px-4 py-4 flex items-center justify-between text-left bg-white active:bg-[#F5F5F5] cursor-pointer"
+        >
+          <div>
+            <div id="acc-title-grid" class="text-sm text-[#212121]">Touch Test Grid Size</div>
+            <div id="acc-val-grid" class="text-xs text-primary-flat mt-0.5">5x5</div>
+          </div>
+          <svg id="acc-arrow-grid" class="w-5 h-5 text-[#757575] transition-transform duration-150" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </button>
+
+        <div id="acc-panel-grid" class="hidden border-t border-[#EEEEEE] bg-[#FAFAFA] divide-y divide-[#EEEEEE]">
+          <div data-select-grid="4" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-grid-4" class="nougat-radio"></span>
+            <span>4x4</span>
+          </div>
+          <div data-select-grid="5" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-grid-5" class="nougat-radio is-selected"></span>
+            <span>5x5</span>
+          </div>
+          <div data-select-grid="6" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-grid-6" class="nougat-radio"></span>
+            <span>6x6</span>
+          </div>
+          <div data-select-grid="8" class="px-6 py-3.5 flex items-center gap-3 text-sm text-[#212121] cursor-pointer">
+            <span id="radio-grid-8" class="nougat-radio"></span>
+            <span>8x8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Switch 1: Force HTTPS in Link Opener -->
+      <label class="px-4 py-4 flex items-center justify-between gap-4 cursor-pointer">
+        <span id="switch-label-https" class="text-sm text-[#212121]">Force HTTPS</span>
+        <input id="switch-force-https" type="checkbox" checked class="nougat-switch" />
+      </label>
+
+      <!-- Switch 2: Vibrate on square touch -->
+      <label class="px-4 py-4 flex items-center justify-between gap-4 cursor-pointer">
+        <span id="switch-label-vibrate" class="text-sm text-[#212121]">Vibrate on Touch</span>
+        <input id="switch-vibrate" type="checkbox" checked class="nougat-switch" />
+      </label>
+    </section>
+
+  </main>
+
+  <!-- Full-screen Touch Test viewport with left arrow back button -->
+  <div id="touch-test-modal" class="hidden fixed inset-0 z-40 bg-white flex flex-col">
+    <div class="bg-primary-flat text-white h-16 px-2 sm:px-4 flex items-center justify-between border-b border-black/10 shrink-0">
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-touch-back"
+          type="button"
+          aria-label="Back"
+          class="w-10 h-10 flex items-center justify-center rounded-full text-white active:bg-white/20 cursor-pointer"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <span id="touch-modal-title" class="text-base font-medium">Touch Test</span>
+      </div>
+
+      <span id="touch-counter-badge" class="text-xs font-bold px-2.5 py-1 bg-black/20 rounded-[2px]">
+        0 / 25
+      </span>
+    </div>
+
+    <div id="touch-grid-surface"></div>
+  </div>
+
+  <!-- Minimal bottom status toast (never uses alert/confirm) -->
+  <div id="toast-banner" class="hidden fixed bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:min-w-[240px] z-50 bg-[#323232] text-white text-xs px-4 py-3 rounded-[2px]"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings for English ('en'), Portuguese ('pt'), and Korean ('ko')
+      const TRANSLATIONS = {
+        en: {
+          langName: 'English',
+          about: 'About',
+          projects: 'My Projects',
+          settings: 'Settings',
+          overviewHeading: 'Overview',
+          toolsHeading: 'Tools',
+          settingsHeading: 'Settings',
+          aboutSummary: "Toby's website is a classic Android 7 flat light-mode utility hub powered by pure JavaScript.",
+          aboutSettingsSummary: 'Switch between English, Português, and 한국어, configure link opening mode and touch test grid size, and toggle Force HTTPS or Vibrate on Touch.',
+          copyright: "© 2026 Toby's website. All rights reserved.",
+          optimizer: 'HTTP Optimizer',
+          optimizerDesc: 'Optimizes and opens HTTP/HTTPS URLs.',
+          opener: 'Link Opener',
+          openerDesc: 'Directly enters and opens links.',
+          touchTest: 'Touch Test',
+          touchTestDesc: 'Touch grid test where passing your finger turns cells blue, exit via left arrow button.',
+          opengl: 'OpenGL Integration',
+          openglDesc: 'Runs and renders WebGL/OpenGL code on a live canvas.',
+          timer: 'Timer',
+          timerDesc: 'Countdown timer with controls.',
+          customizer: 'Interface Customizer',
+          customizerDesc: 'Customizes colors, texts, custom features, and uploaded font files.',
+          python: 'Run Python',
+          pythonDesc: 'Executes pasted Python code.',
+          optimizeBtn: 'Optimize',
+          openBtn: 'Open',
+          renderBtn: 'Render',
+          startBtn: 'Start',
+          pauseBtn: 'Pause',
+          resetBtn: 'Reset',
+          applyBtn: 'Apply',
+          fontBtn: 'Font File',
+          resetFontBtn: 'Reset Font',
+          colorLabel: 'Primary Color',
+          runBtn: 'Run',
+          clearBtn: 'Clear',
+          accLang: 'Language',
+          accLink: 'Link Opening',
+          newTab: 'New tab',
+          sameTab: 'Same tab',
+          accGrid: 'Touch Test Grid Size',
+          switchHttps: 'Force HTTPS',
+          switchVibrate: 'Vibrate on Touch'
+        },
+        pt: {
+          langName: 'Português',
+          about: 'Sobre',
+          projects: 'Meus projetos',
+          settings: 'Configurações',
+          overviewHeading: 'Visão geral',
+          toolsHeading: 'Ferramentas',
+          settingsHeading: 'Configurações',
+          aboutSummary: "O Toby's website é um hub utilitário em light mode plano no estilo Android 7 feito com JavaScript puro.",
+          aboutSettingsSummary: 'Alterne entre English, Português e 한국어, ajuste o modo de abertura de links e o tamanho da grade do teste de toque, e alterne Forçar HTTPS ou Vibrar ao tocar.',
+          copyright: "© 2026 Toby's website. Todos os direitos reservados.",
+          optimizer: 'Otimizador de HTTPs',
+          optimizerDesc: 'Otimiza e abre URLs HTTP/HTTPS.',
+          opener: 'Abridor de links',
+          openerDesc: 'Digita e abre links diretamente.',
+          touchTest: 'Testes de toque',
+          touchTestDesc: 'Teste de grade por toque onde passar o dedo deixa os quadrados azuis; saia pelo botão de seta para a esquerda.',
+          opengl: 'Integração com OpenGL',
+          openglDesc: 'Executa e renderiza código WebGL/OpenGL em um canvas ao vivo.',
+          timer: 'Temporizador',
+          timerDesc: 'Temporizador regressivo com controles.',
+          customizer: 'Customizador de interface',
+          customizerDesc: 'Customiza cores, textos, recursos extras e arquivos de fonte enviados.',
+          python: 'Rodar python',
+          pythonDesc: 'Executa código Python colado.',
+          optimizeBtn: 'Otimizar',
+          openBtn: 'Abrir',
+          renderBtn: 'Renderizar',
+          startBtn: 'Iniciar',
+          pauseBtn: 'Pausar',
+          resetBtn: 'Zerar',
+          applyBtn: 'Aplicar',
+          fontBtn: 'Arquivo de fonte',
+          resetFontBtn: 'Resetar fonte',
+          colorLabel: 'Cor primária',
+          runBtn: 'Executar',
+          clearBtn: 'Limpar',
+          accLang: 'Idioma',
+          accLink: 'Abertura de links',
+          newTab: 'Nova aba',
+          sameTab: 'Mesma aba',
+          accGrid: 'Grade do teste de toque',
+          switchHttps: 'Forçar HTTPS',
+          switchVibrate: 'Vibrar ao tocar'
+        },
+        ko: {
+          langName: '한국어',
+          about: '정보',
+          projects: '내 프로젝트',
+          settings: '설정',
+          overviewHeading: '개요',
+          toolsHeading: '도구',
+          settingsHeading: '설정',
+          aboutSummary: "Toby's website는 순수 JavaScript로 만든 클래식 Android 7 플랫 라이트 모드 유틸리티 허브입니다.",
+          aboutSettingsSummary: 'English, Português, 한국어를 전환하고, 링크 열기 방식과 터치 테스트 격자 크기를 설정하며, HTTPS 강제 적용 또는 터치 진동을 전환합니다.',
+          copyright: "© 2026 Toby's website. 모든 권리 보유.",
+          optimizer: 'HTTP 최적화 도구',
+          optimizerDesc: 'HTTP/HTTPS URL을 최적화하고 엽니다.',
+          opener: '링크 열기',
+          openerDesc: '링크를 직접 입력하고 엽니다.',
+          touchTest: '터치 테스트',
+          touchTestDesc: '손가락을 지나가면 칸이 파란색으로 변하는 격자 테스트이며, 왼쪽 화살표 버튼으로 나갑니다.',
+          opengl: 'OpenGL 통합',
+          openglDesc: '실시간 캔버스에서 WebGL/OpenGL 코드를 실행하고 렌더링합니다.',
+          timer: '타이머',
+          timerDesc: '조절 버튼이 있는 카운트다운 타이머입니다.',
+          customizer: '인터페이스 사용자 지정',
+          customizerDesc: '색상, 텍스트, 사용자 지정 기능 및 업로드한 글꼴 파일을 사용자 지정합니다.',
+          python: '파이썬 실행',
+          pythonDesc: '붙여넣은 Python 코드를 실행합니다.',
+          optimizeBtn: '최적화',
+          openBtn: '열기',
+          renderBtn: '렌더링',
+          startBtn: '시작',
+          pauseBtn: '일시정지',
+          resetBtn: '초기화',
+          applyBtn: '적용',
+          fontBtn: '글꼴 파일',
+          resetFontBtn: '글꼴 초기화',
+          colorLabel: '기본 색상',
+          runBtn: '실행',
+          clearBtn: '지우기',
+          accLang: '언어',
+          accLink: '링크 열기',
+          newTab: '새 탭',
+          sameTab: '현재 탭',
+          accGrid: '터치 테스트 격자 크기',
+          switchHttps: 'HTTPS 강제 적용',
+          switchVibrate: '터치 진동'
+        }
+      };
+
+      // Drawer items with fixed 24px x 24px icons
+      const DRAWER_ITEMS = [
+        {
+          id: 'about',
+          key: 'about',
+          icon: 'https://i.postimg.cc/PqJ30QtJ/49-Sem-Titulo-20261128124452.png',
+          dividerAfter: false
+        },
+        {
+          id: 'projects',
+          key: 'projects',
+          icon: 'https://i.postimg.cc/GtwX80v1/50-Sem-Titulo-20261128124702.png',
+          dividerAfter: true
+        },
+        {
+          id: 'settings',
+          key: 'settings',
+          icon: 'https://i.postimg.cc/WzGX097X/51-Sem-Titulo-20261128124851.png',
+          dividerAfter: false
+        }
+      ];
+
+      // Project tools with fixed 26px x 26px icons
+      const PROJECT_ITEMS = [
+        {
+          id: 'optimizer',
+          key: 'optimizer',
+          icon: 'https://i.postimg.cc/G2RDGM8k/45-Sem-Titulo-20261128122940.png'
+        },
+        {
+          id: 'opener',
+          key: 'opener',
+          icon: 'https://i.postimg.cc/xTpLhy7h/43-Sem-Titulo-20261128121624.png'
+        },
+        {
+          id: 'touch',
+          key: 'touchTest',
+          icon: 'https://i.postimg.cc/KjJtZnYw/44-Sem-Titulo-20261128121808.png'
+        },
+        {
+          id: 'opengl',
+          key: 'opengl',
+          icon: 'https://i.postimg.cc/HLczBPLn/42-Sem-Titulo-20261128121534.png'
+        },
+        {
+          id: 'timer',
+          key: 'timer',
+          icon: 'https://i.postimg.cc/v83nxtQt/46-Sem-Titulo-20261128123425.png'
+        },
+        {
+          id: 'customizer',
+          key: 'customizer',
+          icon: 'https://i.postimg.cc/15dNJRVp/47-Sem-Titulo-20261128123544.png'
+        },
+        {
+          id: 'python',
+          key: 'python',
+          icon: 'https://i.postimg.cc/k47VBBzT/48-Sem-Titulo-20261128123653.png'
+        }
+      ];
+
+      // Pure vanilla JS state
+      const state = {
+        screen: 'about',
+        lang: 'en',
+        linkTarget: '_blank',
+        gridDimension: 5,
+        forceHttps: true,
+        vibrateOnTouch: true,
+        primaryColor: '#FF6D00',
+        fontName: 'j39dpr.ttf',
+        customAbout: '',
+        customCopyright: '',
+        customButtons: [],
+        customSections: [],
+        isDrawingTouch: false,
+        paintedCount: 0,
+        totalSquares: 25,
+        remainingSeconds: 60,
+        timerInterval: null,
+        glAnimId: null,
+        pyodideInstance: null,
+        pyodideLoading: false
+      };
+
+      let toastTimeout = null;
+
+      function showToast(message) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = message;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2000);
+      }
+
+      // Navigation Drawer open/close
+      function toggleDrawer(open) {
+        const drawer = document.getElementById('nav-drawer');
+        const backdrop = document.getElementById('drawer-backdrop');
+        if (open) {
+          backdrop.classList.remove('hidden');
+          drawer.classList.remove('-translate-x-full');
+          drawer.setAttribute('aria-hidden', 'false');
+        } else {
+          drawer.classList.add('-translate-x-full');
+          drawer.setAttribute('aria-hidden', 'true');
+          backdrop.classList.add('hidden');
+        }
+      }
+
+      // Render Drawer navigation items with 24px x 24px icons
+      function renderDrawer() {
+        const navList = document.getElementById('drawer-nav-list');
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        navList.innerHTML = '';
+
+        DRAWER_ITEMS.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = state.screen === item.id;
+          btn.className =
+            'w-full h-12 px-4 flex items-center gap-4 text-sm font-medium cursor-pointer ' +
+            (isActive ? 'bg-primary-soft text-primary-flat' : 'text-[#212121] hover:bg-[#F5F5F5]');
+
+          const img = document.createElement('img');
+          img.src = item.icon;
+          img.alt = '';
+          img.className = 'drawer-icon-fixed';
+
+          const label = document.createElement('span');
+          label.textContent = t[item.key];
+
+          btn.appendChild(img);
+          btn.appendChild(label);
+          btn.addEventListener('click', function () {
+            openScreen(item.id);
+          });
+          navList.appendChild(btn);
+
+          if (item.dividerAfter) {
+            const hr = document.createElement('div');
+            hr.className = 'my-2 border-t border-[#E0E0E0]';
+            navList.appendChild(hr);
+          }
+        });
+      }
+
+      // Render My Projects direct underlined links with 26px x 26px icons
+      function renderProjectsList() {
+        const container = document.getElementById('projects-links-list');
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        container.innerHTML = '';
+
+        PROJECT_ITEMS.forEach(function (tool) {
+          const row = document.createElement('div');
+          row.className = 'px-4 py-4';
+
+          const link = document.createElement('a');
+          link.href = '#' + tool.id;
+          link.className = 'inline-flex items-center gap-3 text-base font-medium text-primary-flat underline cursor-pointer';
+
+          const img = document.createElement('img');
+          img.src = tool.icon;
+          img.alt = '';
+          img.className = 'project-icon-fixed';
+
+          const span = document.createElement('span');
+          span.textContent = t[tool.key];
+
+          link.appendChild(img);
+          link.appendChild(span);
+
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (tool.id === 'touch') {
+              launchTouchTest();
+            } else {
+              openScreen(tool.id);
+              if (tool.id === 'opengl') {
+                renderGLViewport();
+              } else if (tool.id === 'timer') {
+                updateTimerDisplay();
+              } else if (tool.id === 'customizer') {
+                document.getElementById('custom-override-about').value = state.customAbout;
+                document.getElementById('custom-override-copyright').value = state.customCopyright;
+              }
+            }
+          });
+
+          row.appendChild(link);
+          container.appendChild(row);
+        });
+      }
+
+      // Render project descriptions inside the About screen Tools section
+      function renderAboutProjectDescriptions() {
+        const listEl = document.getElementById('about-tools-descriptions');
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        listEl.innerHTML = '';
+
+        const descMap = {
+          optimizer: 'optimizerDesc',
+          opener: 'openerDesc',
+          touch: 'touchTestDesc',
+          opengl: 'openglDesc',
+          timer: 'timerDesc',
+          customizer: 'customizerDesc',
+          python: 'pythonDesc'
+        };
+
+        PROJECT_ITEMS.forEach(function (tool, idx) {
+          const item = document.createElement('div');
+          item.className = (idx === 0 ? 'pb-2.5' : idx === PROJECT_ITEMS.length - 1 ? 'pt-2.5' : 'py-2.5') + ' space-y-1';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center gap-2.5 text-sm font-bold text-[#212121]';
+
+          const icon = document.createElement('img');
+          icon.src = tool.icon;
+          icon.alt = '';
+          icon.className = 'project-icon-fixed';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = t[tool.key];
+
+          header.appendChild(icon);
+          header.appendChild(nameSpan);
+
+          const desc = document.createElement('p');
+          desc.className = 'text-xs leading-relaxed text-[#424242] m-0 pl-9';
+          desc.textContent = t[descMap[tool.id]];
+
+          item.appendChild(header);
+          item.appendChild(desc);
+          listEl.appendChild(item);
+        });
+      }
+
+      // Screen navigation router
+      const SCREENS = [
+        'about',
+        'projects',
+        'optimizer',
+        'opener',
+        'opengl',
+        'timer',
+        'customizer',
+        'python',
+        'settings'
+      ];
+
+      function openScreen(name) {
+        state.screen = name;
+        if (name !== 'opengl' && state.glAnimId) {
+          cancelAnimationFrame(state.glAnimId);
+          state.glAnimId = null;
+        }
+
+        SCREENS.forEach(function (id) {
+          const el = document.getElementById('screen-' + id);
+          if (el) {
+            el.classList.toggle('hidden', id !== name);
+          }
+        });
+
+        renderDrawer();
+        toggleDrawer(false);
+      }
+
+      // Custom UI Accordion toggle
+      function toggleAccordion(accKey) {
+        const panel = document.getElementById('acc-panel-' + accKey);
+        const arrow = document.getElementById('acc-arrow-' + accKey);
+        const btn = document.getElementById('acc-btn-' + accKey);
+        const opening = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !opening);
+        arrow.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+        btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      }
+
+      // Apply localized labels and custom text overrides
+      function applyLocalization() {
+        const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
+        document.documentElement.lang = state.lang;
+
+        document.getElementById('about-screen-title').textContent = t.about;
+        document.getElementById('about-heading-overview').textContent = t.overviewHeading;
+        document.getElementById('about-heading-tools').textContent = t.toolsHeading;
+        document.getElementById('about-heading-settings').textContent = t.settingsHeading;
+        document.getElementById('about-summary-text').textContent = state.customAbout || t.aboutSummary;
+        document.getElementById('about-settings-summary').textContent = t.aboutSettingsSummary;
+        document.getElementById('about-copyright-line').textContent = state.customCopyright || t.copyright;
+
+        document.getElementById('projects-screen-title').textContent = t.projects;
+        document.getElementById('title-tool-optimizer').textContent = t.optimizer;
+        document.getElementById('btn-optimizer-run').textContent = t.optimizeBtn;
+
+        document.getElementById('title-tool-opener').textContent = t.opener;
+        document.getElementById('btn-opener-run').textContent = t.openBtn;
+
+        document.getElementById('title-tool-opengl').textContent = t.opengl;
+        document.getElementById('btn-opengl-render').textContent = t.renderBtn;
+
+        document.getElementById('title-tool-timer').textContent = t.timer;
+        document.getElementById('btn-timer-start').textContent = t.startBtn;
+        document.getElementById('btn-timer-pause').textContent = t.pauseBtn;
+        document.getElementById('btn-timer-reset').textContent = t.resetBtn;
+
+        document.getElementById('title-tool-customizer').textContent = t.customizer;
+        document.getElementById('custom-label-color').textContent = t.colorLabel;
+        document.getElementById('custom-label-font').textContent = t.fontBtn;
+        document.getElementById('btn-custom-font-reset').textContent = t.resetFontBtn;
+        document.getElementById('btn-custom-apply-text').textContent = t.applyBtn;
+
+        document.getElementById('title-tool-python').textContent = t.python;
+        document.getElementById('btn-python-run').textContent = t.runBtn;
+        document.getElementById('btn-python-clear').textContent = t.clearBtn;
+
+        document.getElementById('touch-modal-title').textContent = t.touchTest;
+
+        document.getElementById('settings-screen-title').textContent = t.settings;
+        document.getElementById('acc-title-lang').textContent = t.accLang;
+        document.getElementById('acc-val-lang').textContent = t.langName;
+
+        document.getElementById('acc-title-link').textContent = t.accLink;
+        document.getElementById('opt-label-blank').textContent = t.newTab;
+        document.getElementById('opt-label-self').textContent = t.sameTab;
+        document.getElementById('acc-val-link').textContent =
+          state.linkTarget === '_blank' ? t.newTab : t.sameTab;
+
+        document.getElementById('acc-title-grid').textContent = t.accGrid;
+        document.getElementById('acc-val-grid').textContent = state.gridDimension + 'x' + state.gridDimension;
+
+        document.getElementById('switch-label-https').textContent = t.switchHttps;
+        document.getElementById('switch-label-vibrate').textContent = t.switchVibrate;
+
+        renderDrawer();
+        renderProjectsList();
+        renderAboutProjectDescriptions();
+      }
+
+      // Normalize and open URL according to settings
+      function openTargetUrl(raw, forceHttps) {
+        let trimmed = (raw || '').trim();
+        if (!trimmed) return null;
+        if (!/^https?:\/\//i.test(trimmed)) {
+          trimmed = (forceHttps ? 'https://' : 'http://') + trimmed;
+        } else if (forceHttps) {
+          trimmed = trimmed.replace(/^http:\/\//i, 'https://');
+        }
+        try {
+          const parsed = new URL(trimmed).toString();
+          if (state.linkTarget === '_self') {
+            window.location.href = parsed;
+          } else {
+            window.open(parsed, '_blank', 'noopener,noreferrer');
+          }
+          return parsed;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      // HTTP Optimizer handler
+      function runHttpOptimizer() {
+        let raw = document.getElementById('input-optimizer-url').value.trim();
+        if (!raw) return;
+        if (!/^https?:\/\//i.test(raw)) {
+          raw = 'https://' + raw;
+        } else {
+          raw = raw.replace(/^http:\/\//i, 'https://');
+        }
+        try {
+          const url = new URL(raw);
+          url.protocol = 'https:';
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid'].forEach(function (k) {
+            url.searchParams.delete(k);
+          });
+          const optimized = url.toString();
+          const outWrap = document.getElementById('optimizer-output');
+          const outLink = document.getElementById('optimizer-output-link');
+          outLink.href = optimized;
+          outLink.target = state.linkTarget;
+          outLink.textContent = optimized;
+          outWrap.classList.remove('hidden');
+        } catch (_) {
+          showToast('Invalid URL');
+        }
+      }
+
+      // Link Opener handler
+      function runLinkOpener() {
+        const raw = document.getElementById('input-opener-url').value;
+        const opened = openTargetUrl(raw, state.forceHttps);
+        if (!opened) showToast('Invalid URL');
+      }
+
+      // Touch Test grid & painting (#2196F3)
+      function refreshTouchBadge() {
+        document.getElementById('touch-counter-badge').textContent =
+          state.paintedCount + ' / ' + state.totalSquares;
+      }
+
+      function markSquareBlue(target) {
+        if (!target || !target.classList.contains('touch-cell')) return;
+        if (!target.classList.contains('is-blue')) {
+          target.classList.add('is-blue');
+          state.paintedCount += 1;
+          refreshTouchBadge();
+          if (state.vibrateOnTouch && typeof navigator.vibrate === 'function') {
+            try { navigator.vibrate(14); } catch (_) {}
+          }
+        }
+      }
+
+      function buildTouchGrid() {
+        const dim = state.gridDimension;
+        const surface = document.getElementById('touch-grid-surface');
+        surface.style.gridTemplateColumns = 'repeat(' + dim + ', minmax(0, 1fr))';
+        surface.style.gridTemplateRows = 'repeat(' + dim + ', minmax(0, 1fr))';
+        surface.innerHTML = '';
+
+        state.totalSquares = dim * dim;
+        state.paintedCount = 0;
+        refreshTouchBadge();
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < state.totalSquares; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'touch-cell';
+          frag.appendChild(cell);
+        }
+        surface.appendChild(frag);
+      }
+
+      function launchTouchTest() {
+        document.getElementById('touch-test-modal').classList.remove('hidden');
+        buildTouchGrid();
+      }
+
+      function closeTouchTest() {
+        state.isDrawingTouch = false;
+        document.getElementById('touch-test-modal').classList.add('hidden');
+        openScreen('projects');
+      }
+
+      // OpenGL / WebGL shader renderer
+      function buildGLShader(gl, type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(sh);
+          gl.deleteShader(sh);
+          throw new Error(info || 'Shader compile error');
+        }
+        return sh;
+      }
+
+      function renderGLViewport() {
+        if (state.glAnimId) {
+          cancelAnimationFrame(state.glAnimId);
+          state.glAnimId = null;
+        }
+
+        const rawCode = document.getElementById('opengl-code-input').value.trim();
+        const canvas = document.getElementById('opengl-canvas');
+        const status = document.getElementById('opengl-status-text');
+        const box = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(box.width || 600));
+        canvas.height = Math.max(180, Math.floor(box.height || 338));
+
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) {
+          status.textContent = 'WebGL unavailable';
+          return;
+        }
+
+        const vertSrc = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
+        let fragSrc = rawCode;
+        if (!/gl_FragColor/.test(fragSrc)) {
+          fragSrc = [
+            'precision mediump float;',
+            'uniform float u_time;',
+            'uniform vec2 u_resolution;',
+            'void main() {',
+            '  vec2 p = gl_FragCoord.xy / u_resolution.xy;',
+            '  gl_FragColor = vec4(p.x, p.y, 0.5 + 0.5 * sin(u_time), 1.0);',
+            '}'
+          ].join('\n');
+        } else {
+          if (!/precision\s+(lowp|mediump|highp)\s+float/.test(fragSrc)) {
+            fragSrc = 'precision mediump float;\n' + fragSrc;
+          }
+          if (!/uniform\s+float\s+u_time/.test(fragSrc)) {
+            fragSrc = 'uniform float u_time;\n' + fragSrc;
+          }
+          if (!/uniform\s+vec2\s+u_resolution/.test(fragSrc)) {
+            fragSrc = 'uniform vec2 u_resolution;\n' + fragSrc;
+          }
+        }
+
+        try {
+          const vShader = buildGLShader(gl, gl.VERTEX_SHADER, vertSrc);
+          const fShader = buildGLShader(gl, gl.FRAGMENT_SHADER, fragSrc);
+          const prog = gl.createProgram();
+          gl.attachShader(prog, vShader);
+          gl.attachShader(prog, fShader);
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(prog) || 'Program link error');
+          }
+
+          gl.useProgram(prog);
+          const vbo = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+          const aPos = gl.getAttribLocation(prog, 'a_pos');
+          gl.enableVertexAttribArray(aPos);
+          gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+          const uTime = gl.getUniformLocation(prog, 'u_time');
+          const uRes = gl.getUniformLocation(prog, 'u_resolution');
+          status.textContent = 'OK';
+
+          const startTs = performance.now();
+          function frame(now) {
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            if (uTime) gl.uniform1f(uTime, (now - startTs) * 0.001);
+            if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            state.glAnimId = requestAnimationFrame(frame);
+          }
+          state.glAnimId = requestAnimationFrame(frame);
+        } catch (err) {
+          status.textContent = err.message;
+        }
+      }
+
+      // Timer logic (HH:MM:SS)
+      function formatHMS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return [h, m, sec].map(function (n) { return String(n).padStart(2, '0'); }).join(':');
+      }
+
+      function updateTimerDisplay() {
+        document.getElementById('timer-display').textContent = formatHMS(state.remainingSeconds);
+      }
+
+      function readTimerHMS() {
+        const h = Math.max(0, parseInt(document.getElementById('timer-hours').value, 10) || 0);
+        const m = Math.max(0, Math.min(59, parseInt(document.getElementById('timer-minutes').value, 10) || 0));
+        const s = Math.max(0, Math.min(59, parseInt(document.getElementById('timer-seconds').value, 10) || 0));
+        return h * 3600 + m * 60 + s;
+      }
+
+      function startTimerCountdown() {
+        if (state.timerInterval) return;
+        if (state.remainingSeconds <= 0) {
+          state.remainingSeconds = readTimerHMS();
+        }
+        updateTimerDisplay();
+        state.timerInterval = setInterval(function () {
+          if (state.remainingSeconds > 0) {
+            state.remainingSeconds -= 1;
+            updateTimerDisplay();
+          }
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            updateTimerDisplay();
+            showToast('00:00:00');
+          }
+        }, 1000);
+      }
+
+      function pauseTimerCountdown() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+
+      function resetTimerCountdown() {
+        pauseTimerCountdown();
+        state.remainingSeconds = readTimerHMS();
+        updateTimerDisplay();
+      }
+
+      // Interface Customizer helpers
+      function applyPrimaryColor(hex) {
+        state.primaryColor = hex;
+        const root = document.documentElement.style;
+        root.setProperty('--primary-color', hex);
+        const clean = hex.replace('#', '');
+        if (clean.length === 6) {
+          const r = parseInt(clean.slice(0, 2), 16);
+          const g = parseInt(clean.slice(2, 4), 16);
+          const b = parseInt(clean.slice(4, 6), 16);
+          root.setProperty('--primary-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
+          const dr = Math.max(0, Math.floor(r * 0.82)).toString(16).padStart(2, '0');
+          const dg = Math.max(0, Math.floor(g * 0.82)).toString(16).padStart(2, '0');
+          const db = Math.max(0, Math.floor(b * 0.82)).toString(16).padStart(2, '0');
+          root.setProperty('--primary-dark', '#' + dr + dg + db);
+        }
+      }
+
+      function handleCustomFontFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          try {
+            const buffer = reader.result;
+            const family = 'CustomFont_' + Date.now();
+            const face = new FontFace(family, buffer);
+            const loaded = await face.load();
+            document.fonts.add(loaded);
+            document.documentElement.style.setProperty('--ui-font', "'" + family + "', sans-serif");
+            state.fontName = file.name;
+            document.getElementById('custom-font-filename').textContent = file.name;
+            showToast(file.name);
+          } catch (_) {
+            showToast('Font error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function resetCustomFont() {
+        document.documentElement.style.setProperty('--ui-font', "'TobyCustomFont', sans-serif");
+        document.getElementById('custom-font-upload').value = '';
+        state.fontName = 'j39dpr.ttf';
+        document.getElementById('custom-font-filename').textContent = 'j39dpr.ttf';
+      }
+
+      function renderAddedCustomElements() {
+        const btnBox = document.getElementById('custom-buttons-container');
+        btnBox.innerHTML = '';
+        btnBox.classList.toggle('hidden', state.customButtons.length === 0);
+
+        state.customButtons.forEach(function (item) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'nougat-btn-flat mr-2 mb-2';
+          b.textContent = item.title;
+          b.addEventListener('click', function () {
+            if (/^(https?:\/\/|www\.)/i.test(item.value.trim())) {
+              openTargetUrl(item.value, state.forceHttps);
+            } else {
+              showToast(item.value || item.title);
+            }
+          });
+          btnBox.appendChild(b);
+        });
+
+        const secBox = document.getElementById('custom-sections-container');
+        secBox.innerHTML = '';
+        secBox.classList.toggle('hidden', state.customSections.length === 0);
+        state.customSections.forEach(function (sec) {
+          const block = document.createElement('div');
+          block.className = 'pt-2 border-t border-[#EEEEEE]';
+          const h = document.createElement('div');
+          h.className = 'text-sm font-bold text-[#212121]';
+          h.textContent = sec.title;
+          const p = document.createElement('p');
+          p.className = 'text-sm text-[#424242] m-0 mt-1';
+          p.textContent = sec.value;
+          block.appendChild(h);
+          block.appendChild(p);
+          secBox.appendChild(block);
+        });
+      }
+
+      // Pure-JS Python interpreter fallback (expressions, variables, print(), loops, lists/dicts, math)
+      function executePureJsPython(source) {
+        const lines = source.split('\n');
+        const vars = Object.create(null);
+        const output = [];
+
+        function evalPyValue(expr) {
+          let s = expr.trim();
+          if (s === 'True') return true;
+          if (s === 'False') return false;
+          if (s === 'None') return null;
+
+          const strLit = s.match(/^(['"])(.*)\1$/);
+          if (strLit) return strLit[2];
+
+          const listLit = s.match(/^\[(.*)\]$/);
+          if (listLit) {
+            if (!listLit[1].trim()) return [];
+            return listLit[1].split(',').map(function (item) { return evalPyValue(item); });
+          }
+
+          const dictLit = s.match(/^\{(.*)\}$/);
+          if (dictLit) {
+            const obj = {};
+            if (!dictLit[1].trim()) return obj;
+            dictLit[1].split(',').forEach(function (pair) {
+              const idx = pair.indexOf(':');
+              if (idx > -1) {
+                const k = evalPyValue(pair.slice(0, idx));
+                const v = evalPyValue(pair.slice(idx + 1));
+                obj[String(k)] = v;
+              }
+            });
+            return obj;
+          }
+
+          const sumMatch = s.match(/^sum\((.+)\)$/);
+          if (sumMatch) {
+            const arr = evalPyValue(sumMatch[1]);
+            if (Array.isArray(arr)) {
+              return arr.reduce(function (acc, n) { return acc + Number(n || 0); }, 0);
+            }
+          }
+
+          const lenMatch = s.match(/^len\((.+)\)$/);
+          if (lenMatch) {
+            const val = evalPyValue(lenMatch[1]);
+            if (Array.isArray(val) || typeof val === 'string') return val.length;
+            if (val && typeof val === 'object') return Object.keys(val).length;
+          }
+
+          if (s in vars) return vars[s];
+
+          let jsExpr = s.replace(/\*\*/g, '**').replace(/\/\//g, ' / ');
+          jsExpr = jsExpr.replace(/\b([a-zA-Z_]\w*)\b/g, function (tok) {
+            if (tok in vars) {
+              const v = vars[tok];
+              return typeof v === 'string' ? JSON.stringify(v) : String(v);
+            }
+            return tok;
+          });
+
+          if (/^[0-9+\-*/().%\s*]+$/.test(jsExpr)) {
+            const res = Function('"use strict"; return (' + jsExpr + ');')();
+            if (/\/\//.test(s)) return Math.floor(res);
+            return res;
+          }
+
+          return s;
+        }
+
+        function formatPrintArg(v) {
+          if (Array.isArray(v)) {
+            return '[' + v.map(function (x) { return typeof x === 'string' ? "'" + x + "'" : String(x); }).join(', ') + ']';
+          }
+          if (v && typeof v === 'object') {
+            const parts = Object.keys(v).map(function (k) {
+              const val = v[k];
+              return "'" + k + "': " + (typeof val === 'string' ? "'" + val + "'" : String(val));
+            });
+            return '{' + parts.join(', ') + '}';
+          }
+          return String(v);
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line || line.startsWith('#')) continue;
+
+          const kvFor = line.match(/^for\s+([a-zA-Z_]\w*)\s*,\s*([a-zA-Z_]\w*)\s+in\s+([a-zA-Z_]\w*)\.items\(\)\s*:\s*$/);
+          if (kvFor) {
+            const kName = kvFor[1];
+            const vName = kvFor[2];
+            const dictObj = vars[kvFor[3]];
+            const bodyLine = (lines[i + 1] || '').trim();
+            if (dictObj && typeof dictObj === 'object') {
+              Object.keys(dictObj).forEach(function (k) {
+                vars[kName] = k;
+                vars[vName] = dictObj[k];
+                const pm = bodyLine.match(/^print\((.*)\)$/);
+                if (pm) {
+                  output.push(pm[1].split(',').map(function (a) { return formatPrintArg(evalPyValue(a)); }).join(' '));
+                }
+              });
+            }
+            i += 1;
+            continue;
+          }
+
+          const rangeFor = line.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+range\((\d+)(?:,\s*(\d+))?\)\s*:\s*$/);
+          if (rangeFor) {
+            const loopVar = rangeFor[1];
+            const startN = rangeFor[3] !== undefined ? parseInt(rangeFor[2], 10) : 0;
+            const endN = rangeFor[3] !== undefined ? parseInt(rangeFor[3], 10) : parseInt(rangeFor[2], 10);
+            const bodyLine = (lines[i + 1] || '').trim();
+            for (let n = startN; n < endN; n++) {
+              vars[loopVar] = n;
+              const pm = bodyLine.match(/^print\((.*)\)$/);
+              if (pm) {
+                output.push(pm[1].split(',').map(function (a) { return formatPrintArg(evalPyValue(a)); }).join(' '));
+              }
+            }
+            i += 1;
+            continue;
+          }
+
+          const listFor = line.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+)\s*:\s*$/);
+          if (listFor) {
+            const itemVar = listFor[1];
+            const seq = evalPyValue(listFor[2]);
+            const bodyLine = (lines[i + 1] || '').trim();
+            if (Array.isArray(seq)) {
+              seq.forEach(function (val) {
+                vars[itemVar] = val;
+                const pm = bodyLine.match(/^print\((.*)\)$/);
+                if (pm) {
+                  output.push(pm[1].split(',').map(function (a) { return formatPrintArg(evalPyValue(a)); }).join(' '));
+                }
+              });
+            }
+            i += 1;
+            continue;
+          }
+
+          const assign = line.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assign && !line.startsWith('print(')) {
+            vars[assign[1]] = evalPyValue(assign[2]);
+            continue;
+          }
+
+          const printCall = line.match(/^print\((.*)\)$/);
+          if (printCall) {
+            if (!printCall[1].trim()) {
+              output.push('');
+            } else {
+              output.push(printCall[1].split(',').map(function (a) { return formatPrintArg(evalPyValue(a)); }).join(' '));
+            }
+          }
+        }
+
+        return output.join('\n');
+      }
+
+      async function ensurePyodide() {
+        if (state.pyodideInstance) return state.pyodideInstance;
+        if (state.pyodideLoading) return null;
+        state.pyodideLoading = true;
+        return new Promise(function (resolve) {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+          script.onload = async function () {
+            try {
+              if (typeof window.loadPyodide === 'function') {
+                state.pyodideInstance = await window.loadPyodide();
+                document.getElementById('python-runtime-tag').textContent = 'Pyodide';
+                resolve(state.pyodideInstance);
+                return;
+              }
+            } catch (_) {}
+            state.pyodideLoading = false;
+            resolve(null);
+          };
+          script.onerror = function () {
+            state.pyodideLoading = false;
+            resolve(null);
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      async function runPythonCode() {
+        const code = document.getElementById('python-editor').value;
+        const outEl = document.getElementById('python-output');
+        if (!code.trim()) return;
+
+        const py = await ensurePyodide();
+        if (py) {
+          try {
+            py.runPython('import sys, io\nsys.stdout = io.StringIO()\nsys.stderr = io.StringIO()');
+            await py.runPythonAsync(code);
+            const stdOut = py.runPython('sys.stdout.getvalue()');
+            const stdErr = py.runPython('sys.stderr.getvalue()');
+            outEl.textContent = (stdOut || '') + (stdErr || '') || '>>>';
+            return;
+          } catch (err) {
+            outEl.textContent = err.message;
+            return;
+          }
+        }
+
+        document.getElementById('python-runtime-tag').textContent = 'JS';
+        outEl.textContent = executePureJsPython(code) || '>>>';
+      }
+
+      // Bind all events via pure JavaScript
+      function initEvents() {
+        document.getElementById('btn-drawer-open').addEventListener('click', function () {
+          toggleDrawer(true);
+        });
+        document.getElementById('drawer-backdrop').addEventListener('click', function () {
+          toggleDrawer(false);
+        });
+        document.getElementById('header-logo-home').addEventListener('click', function () {
+          openScreen('about');
+        });
+
+        document.querySelectorAll('[data-back-projects]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openScreen('projects');
+          });
+        });
+
+        // Optimizer & Opener
+        document.getElementById('btn-optimizer-run').addEventListener('click', runHttpOptimizer);
+        document.getElementById('input-optimizer-url').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') runHttpOptimizer();
+        });
+
+        document.getElementById('btn-opener-run').addEventListener('click', runLinkOpener);
+        document.getElementById('input-opener-url').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') runLinkOpener();
+        });
+
+        // Touch Test pointer & touch events
+        const touchSurface = document.getElementById('touch-grid-surface');
+        document.getElementById('btn-touch-back').addEventListener('click', closeTouchTest);
+
+        touchSurface.addEventListener('pointerdown', function (e) {
+          state.isDrawingTouch = true;
+          markSquareBlue(document.elementFromPoint(e.clientX, e.clientY));
+        });
+        touchSurface.addEventListener('pointermove', function (e) {
+          if (!state.isDrawingTouch) return;
+          markSquareBlue(document.elementFromPoint(e.clientX, e.clientY));
+        });
+        window.addEventListener('pointerup', function () {
+          state.isDrawingTouch = false;
+        });
+
+        touchSurface.addEventListener('touchstart', function (e) {
+          e.preventDefault();
+          state.isDrawingTouch = true;
+          for (let i = 0; i < e.touches.length; i++) {
+            markSquareBlue(document.elementFromPoint(e.touches[i].clientX, e.touches[i].clientY));
+          }
+        }, { passive: false });
+
+        touchSurface.addEventListener('touchmove', function (e) {
+          e.preventDefault();
+          for (let i = 0; i < e.touches.length; i++) {
+            markSquareBlue(document.elementFromPoint(e.touches[i].clientX, e.touches[i].clientY));
+          }
+        }, { passive: false });
+
+        // OpenGL render
+        document.getElementById('btn-opengl-render').addEventListener('click', renderGLViewport);
+
+        // Timer controls
+        document.getElementById('btn-timer-start').addEventListener('click', startTimerCountdown);
+        document.getElementById('btn-timer-pause').addEventListener('click', pauseTimerCountdown);
+        document.getElementById('btn-timer-reset').addEventListener('click', resetTimerCountdown);
+        ['timer-hours', 'timer-minutes', 'timer-seconds'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', function () {
+            if (!state.timerInterval) {
+              state.remainingSeconds = readTimerHMS();
+              updateTimerDisplay();
+            }
+          });
+        });
+
+        // Interface Customizer
+        document.getElementById('custom-color-picker').addEventListener('input', function (e) {
+          applyPrimaryColor(e.target.value);
+        });
+        document.getElementById('custom-font-upload').addEventListener('change', function (e) {
+          handleCustomFontFile(e.target.files && e.target.files[0]);
+        });
+        document.getElementById('btn-custom-font-reset').addEventListener('click', resetCustomFont);
+
+        document.getElementById('btn-custom-apply-text').addEventListener('click', function () {
+          state.customAbout = document.getElementById('custom-override-about').value;
+          state.customCopyright = document.getElementById('custom-override-copyright').value;
+          applyLocalization();
+          showToast('OK');
+        });
+
+        document.getElementById('btn-custom-add-button').addEventListener('click', function () {
+          const titleEl = document.getElementById('custom-new-title');
+          const valEl = document.getElementById('custom-new-value');
+          const title = titleEl.value.trim();
+          const value = valEl.value.trim();
+          if (!title) return;
+          state.customButtons.push({ title: title, value: value });
+          titleEl.value = '';
+          valEl.value = '';
+          renderAddedCustomElements();
+          showToast(title);
+        });
+
+        document.getElementById('btn-custom-add-section').addEventListener('click', function () {
+          const titleEl = document.getElementById('custom-new-title');
+          const valEl = document.getElementById('custom-new-value');
+          const title = titleEl.value.trim();
+          const value = valEl.value.trim();
+          if (!title) return;
+          state.customSections.push({ title: title, value: value });
+          titleEl.value = '';
+          valEl.value = '';
+          renderAddedCustomElements();
+          showToast(title);
+        });
+
+        // Python runner
+        document.getElementById('btn-python-run').addEventListener('click', runPythonCode);
+        document.getElementById('btn-python-clear').addEventListener('click', function () {
+          document.getElementById('python-output').textContent = '>>>';
+        });
+
+        // Settings Custom Accordions & Switches
+        document.getElementById('acc-btn-lang').addEventListener('click', function () {
+          toggleAccordion('lang');
+        });
+        document.querySelectorAll('[data-select-lang]').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            const lang = opt.getAttribute('data-select-lang');
+            state.lang = lang;
+            ['en', 'pt', 'ko'].forEach(function (code) {
+              document.getElementById('radio-lang-' + code).classList.toggle('is-selected', code === lang);
+            });
+            applyLocalization();
+            toggleAccordion('lang');
+          });
+        });
+
+        document.getElementById('acc-btn-link').addEventListener('click', function () {
+          toggleAccordion('link');
+        });
+        document.querySelectorAll('[data-select-link]').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            const target = opt.getAttribute('data-select-link');
+            state.linkTarget = target;
+            ['_blank', '_self'].forEach(function (mode) {
+              document.getElementById('radio-link-' + mode).classList.toggle('is-selected', mode === target);
+            });
+            applyLocalization();
+            toggleAccordion('link');
+          });
+        });
+
+        document.getElementById('acc-btn-grid').addEventListener('click', function () {
+          toggleAccordion('grid');
+        });
+        document.querySelectorAll('[data-select-grid]').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            const dim = parseInt(opt.getAttribute('data-select-grid'), 10) || 5;
+            state.gridDimension = dim;
+            [4, 5, 6, 8].forEach(function (n) {
+              document.getElementById('radio-grid-' + n).classList.toggle('is-selected', n === dim);
+            });
+            applyLocalization();
+            toggleAccordion('grid');
+          });
+        });
+
+        document.getElementById('switch-force-https').addEventListener('change', function (e) {
+          state.forceHttps = e.target.checked;
+        });
+        document.getElementById('switch-vibrate').addEventListener('change', function (e) {
+          state.vibrateOnTouch = e.target.checked;
+        });
+      }
+
+      // Bootstrap application
+      initEvents();
+      applyPrimaryColor(state.primaryColor);
+      updateTimerDisplay();
+      applyLocalization();
+      openScreen('about');
+    })();
+  </script>
+</body>
+</html>
